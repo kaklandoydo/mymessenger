@@ -1,0 +1,15 @@
+# Развёртывание на Render.com (бесплатно) — общение из любой сети
+# 1. Зарегистрируйтесь на https://render.com
+# 2. New → Web Service
+# 3. Подключите репозиторий или загрузите папку server
+# 4. Или: New → Blueprint, укажите этот файл
+
+services:
+  - type: web
+    name: mymessenger
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
